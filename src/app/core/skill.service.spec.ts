@@ -30,9 +30,7 @@ describe('SkillService', () => {
   it('add lança erro em nome duplicado', () => {
     const svc = TestBed.inject(SkillService);
     svc.add(sample({ name: 'duplicate' }));
-    expect(() => svc.add(sample({ name: 'duplicate' }))).toThrowError(
-      /already exists/,
-    );
+    expect(() => svc.add(sample({ name: 'duplicate' }))).toThrowError(/already exists/);
   });
 
   it('update seta updatedAt e aplica patch', () => {

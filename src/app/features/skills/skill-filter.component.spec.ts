@@ -14,9 +14,7 @@ describe('SkillFilterComponent', () => {
     const fixture = TestBed.createComponent(SkillFilterComponent);
     fixture.detectChanges();
     const svc = TestBed.inject(SkillService);
-    const input = fixture.nativeElement.querySelector(
-      '[data-testid="search"]',
-    ) as HTMLInputElement;
+    const input = fixture.nativeElement.querySelector('[data-testid="search"]') as HTMLInputElement;
     input.value = 'tdd';
     input.dispatchEvent(new Event('input'));
     expect(svc.searchTerm()).toBe('tdd');
@@ -41,9 +39,7 @@ describe('SkillFilterComponent', () => {
     svc.toggleTag('y');
     const fixture = TestBed.createComponent(SkillFilterComponent);
     fixture.detectChanges();
-    const btn = fixture.nativeElement.querySelector(
-      '[data-testid="clear"]',
-    ) as HTMLButtonElement;
+    const btn = fixture.nativeElement.querySelector('[data-testid="clear"]') as HTMLButtonElement;
     btn.click();
     expect(svc.searchTerm()).toBe('');
     expect(svc.activeTags()).toEqual([]);

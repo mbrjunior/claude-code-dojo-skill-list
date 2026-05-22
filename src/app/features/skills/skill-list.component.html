@@ -35,20 +35,13 @@
 
   <app-dialog [open]="dialogOpen()" (closed)="closeDialog()">
     @if (errorMessage(); as msg) {
-      <div
-        role="alert"
-        class="mb-3 rounded-md bg-red-50 px-3 py-2 text-xs text-red-700"
-      >
+      <div role="alert" class="mb-3 rounded-md bg-red-50 px-3 py-2 text-xs text-red-700">
         {{ msg }}
       </div>
     }
     <h2 class="mb-3 text-base font-semibold text-gray-900">
       {{ editing() ? 'Editar skill' : 'Nova skill' }}
     </h2>
-    <app-skill-form
-      [initial]="editing()"
-      (save)="handleSave($event)"
-      (cancelled)="closeDialog()"
-    />
+    <app-skill-form [initial]="editing()" (save)="handleSave($event)" (cancelled)="closeDialog()" />
   </app-dialog>
 </div>

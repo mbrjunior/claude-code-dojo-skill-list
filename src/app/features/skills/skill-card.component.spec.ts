@@ -33,9 +33,7 @@ describe('SkillCardComponent', () => {
     let emitted: string | undefined;
     fixture.componentRef.instance.edit.subscribe((id) => (emitted = id));
     fixture.detectChanges();
-    fixture.nativeElement
-      .querySelector('[data-testid="edit"]')
-      .click();
+    fixture.nativeElement.querySelector('[data-testid="edit"]').click();
     expect(emitted).toBe('abc');
   });
 
@@ -45,9 +43,7 @@ describe('SkillCardComponent', () => {
     let emitted: string | undefined;
     fixture.componentRef.instance.remove.subscribe((id) => (emitted = id));
     fixture.detectChanges();
-    fixture.nativeElement
-      .querySelector('[data-testid="delete"]')
-      .click();
+    fixture.nativeElement.querySelector('[data-testid="delete"]').click();
     expect(emitted).toBe('abc');
   });
 
@@ -57,7 +53,9 @@ describe('SkillCardComponent', () => {
     let emitted: string | undefined;
     fixture.componentRef.instance.tagClick.subscribe((t) => (emitted = t));
     fixture.detectChanges();
-    const chip = fixture.nativeElement.querySelectorAll('app-tag-chip button')[0] as HTMLButtonElement;
+    const chip = fixture.nativeElement.querySelectorAll(
+      'app-tag-chip button',
+    )[0] as HTMLButtonElement;
     chip.click();
     expect(emitted).toBe('process');
   });

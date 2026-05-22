@@ -5,9 +5,7 @@ import { Component, input, output } from '@angular/core';
   selector: 'app-header',
   standalone: true,
   template: `
-    <header
-      class="flex items-center justify-between border-b border-gray-200 bg-white px-6 py-4"
-    >
+    <header class="flex items-center justify-between border-b border-gray-200 bg-white px-6 py-4">
       <div class="flex items-center gap-3">
         <span class="text-2xl" aria-hidden="true">🧠</span>
         <div>

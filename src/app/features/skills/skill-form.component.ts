@@ -1,11 +1,6 @@
 // src/app/features/skills/skill-form.component.ts
 import { Component, computed, input, output, signal } from '@angular/core';
-import {
-  Skill,
-  SkillInput,
-  isValidSkillName,
-  isValidSourceUrl,
-} from '@app/core/skill.model';
+import { Skill, SkillInput, isValidSkillName, isValidSourceUrl } from '@app/core/skill.model';
 
 @Component({
   selector: 'app-skill-form',
@@ -35,10 +30,7 @@ import {
       </div>
 
       <div>
-        <label
-          for="skill-description"
-          class="block text-xs font-medium text-gray-700"
-        >
+        <label for="skill-description" class="block text-xs font-medium text-gray-700">
           description
         </label>
         <input
@@ -54,10 +46,7 @@ import {
       </div>
 
       <div>
-        <label
-          for="skill-content"
-          class="block text-xs font-medium text-gray-700"
-        >
+        <label for="skill-content" class="block text-xs font-medium text-gray-700">
           content (opcional, markdown)
         </label>
         <textarea
@@ -138,15 +127,10 @@ export class SkillFormComponent {
   protected readonly tagsInput = signal('');
 
   protected readonly nameValid = computed(() => isValidSkillName(this.name()));
-  protected readonly urlValid = computed(() =>
-    isValidSourceUrl(this.sourceUrl() || undefined),
-  );
+  protected readonly urlValid = computed(() => isValidSourceUrl(this.sourceUrl() || undefined));
 
   protected readonly isValid = computed(
-    () =>
-      this.nameValid() &&
-      this.description().trim().length > 0 &&
-      this.urlValid(),
+    () => this.nameValid() && this.description().trim().length > 0 && this.urlValid(),
   );
 
   constructor() {

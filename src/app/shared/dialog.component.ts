@@ -1,12 +1,5 @@
 // src/app/shared/dialog.component.ts
-import {
-  Component,
-  ElementRef,
-  effect,
-  input,
-  output,
-  viewChild,
-} from '@angular/core';
+import { Component, ElementRef, effect, input, output, viewChild } from '@angular/core';
 
 @Component({
   selector: 'app-dialog',
@@ -27,8 +20,7 @@ export class DialogComponent {
   readonly open = input.required<boolean>();
   readonly closed = output<void>();
 
-  private readonly dialogEl =
-    viewChild.required<ElementRef<HTMLDialogElement>>('dialogEl');
+  private readonly dialogEl = viewChild.required<ElementRef<HTMLDialogElement>>('dialogEl');
 
   constructor() {
     effect(() => {

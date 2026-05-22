@@ -13,9 +13,7 @@ export class SkillService {
   readonly searchTerm = signal<string>('');
   readonly activeTags = signal<readonly string[]>([]);
 
-  readonly skills = computed(() =>
-    [...this.state()].sort((a, b) => b.createdAt - a.createdAt),
-  );
+  readonly skills = computed(() => [...this.state()].sort((a, b) => b.createdAt - a.createdAt));
 
   readonly allTags = computed(() => {
     const set = new Set<string>();
@@ -28,11 +26,8 @@ export class SkillService {
     const tags = this.activeTags();
     return this.skills().filter((s) => {
       const matchesTerm =
-        !term ||
-        s.name.toLowerCase().includes(term) ||
-        s.description.toLowerCase().includes(term);
-      const matchesTags =
-        tags.length === 0 || tags.every((t) => s.tags.includes(t));
+        !term || s.name.toLowerCase().includes(term) || s.description.toLowerCase().includes(term);
+      const matchesTags = tags.length === 0 || tags.every((t) => s.tags.includes(t));
       return matchesTerm && matchesTags;
     });
   });
@@ -53,17 +48,13 @@ export class SkillService {
 
   update(id: string, patch: Partial<SkillInput>): void {
     if (patch.name) {
-      const conflict = this.state().some(
-        (s) => s.name === patch.name && s.id !== id,
-      );
+      const conflict = this.state().some((s) => s.name === patch.name && s.id !== id);
       if (conflict) {
         throw new Error(`Skill name "${patch.name}" already exists`);
       }
     }
     this.state.update((list) =>
-      list.map((s) =>
-        s.id === id ? { ...s, ...patch, updatedAt: Date.now() } : s,
-      ),
+      list.map((s) => (s.id === id ? { ...s, ...patch, updatedAt: Date.now() } : s)),
     );
     this.persist();
   }

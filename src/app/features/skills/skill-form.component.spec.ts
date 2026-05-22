@@ -12,14 +12,10 @@ describe('SkillFormComponent', () => {
     name = 'my-skill',
     description = 'Some description',
   ): void {
-    const nameEl = el.querySelector(
-      '[data-testid="name"]',
-    ) as HTMLInputElement;
+    const nameEl = el.querySelector('[data-testid="name"]') as HTMLInputElement;
     nameEl.value = name;
     nameEl.dispatchEvent(new Event('input'));
-    const descEl = el.querySelector(
-      '[data-testid="description"]',
-    ) as HTMLTextAreaElement;
+    const descEl = el.querySelector('[data-testid="description"]') as HTMLTextAreaElement;
     descEl.value = description;
     descEl.dispatchEvent(new Event('input'));
   }
@@ -31,9 +27,7 @@ describe('SkillFormComponent', () => {
     fixture.detectChanges();
     fillRequired(fixture.nativeElement);
     fixture.detectChanges();
-    const form = fixture.nativeElement.querySelector(
-      '[data-testid="form"]',
-    ) as HTMLFormElement;
+    const form = fixture.nativeElement.querySelector('[data-testid="form"]') as HTMLFormElement;
     form.dispatchEvent(new Event('submit', { cancelable: true }));
     expect(emitted).toEqual({
       name: 'my-skill',
@@ -49,11 +43,7 @@ describe('SkillFormComponent', () => {
     let cancelled = false;
     fixture.componentRef.instance.cancelled.subscribe(() => (cancelled = true));
     fixture.detectChanges();
-    (
-      fixture.nativeElement.querySelector(
-        '[data-testid="cancel"]',
-      ) as HTMLButtonElement
-    ).click();
+    (fixture.nativeElement.querySelector('[data-testid="cancel"]') as HTMLButtonElement).click();
     expect(cancelled).toBe(true);
   });
 
@@ -64,9 +54,7 @@ describe('SkillFormComponent', () => {
     fixture.detectChanges();
     fillRequired(fixture.nativeElement, 'Invalid Name', 'desc');
     fixture.detectChanges();
-    const form = fixture.nativeElement.querySelector(
-      '[data-testid="form"]',
-    ) as HTMLFormElement;
+    const form = fixture.nativeElement.querySelector('[data-testid="form"]') as HTMLFormElement;
     form.dispatchEvent(new Event('submit', { cancelable: true }));
     expect(emitted).toBe(false);
   });
