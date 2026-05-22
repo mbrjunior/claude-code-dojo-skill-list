@@ -1,5 +1,5 @@
 // src/app/features/skills/skill-form.component.ts
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, effect, input, output, signal, untracked } from '@angular/core';
 import { Skill, SkillInput, isValidSkillName, isValidSourceUrl } from '@app/core/skill.model';
 
 @Component({
@@ -134,15 +134,23 @@ export class SkillFormComponent {
   );
 
   constructor() {
-    queueMicrotask(() => {
+    effect(() => {
       const s = this.initial();
-      if (s) {
-        this.name.set(s.name);
-        this.description.set(s.description);
-        this.content.set(s.content ?? '');
-        this.sourceUrl.set(s.sourceUrl ?? '');
-        this.tagsInput.set(s.tags.join(', '));
-      }
+      untracked(() => {
+        if (s) {
+          this.name.set(s.name);
+          this.description.set(s.description);
+          this.content.set(s.content ?? '');
+          this.sourceUrl.set(s.sourceUrl ?? '');
+          this.tagsInput.set(s.tags.join(', '));
+        } else {
+          this.name.set('');
+          this.description.set('');
+          this.content.set('');
+          this.sourceUrl.set('');
+          this.tagsInput.set('');
+        }
+      });
     });
   }
 

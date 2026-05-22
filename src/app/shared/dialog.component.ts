@@ -7,7 +7,7 @@ import { Component, ElementRef, effect, input, output, viewChild } from '@angula
   template: `
     <dialog
       #dialogEl
-      class="rounded-lg border border-gray-200 p-0 shadow-xl backdrop:bg-gray-900/50"
+      class="m-auto max-h-[90vh] max-w-[90vw] rounded-lg border border-gray-200 p-0 shadow-xl backdrop:bg-gray-900/50"
       (close)="closed.emit()"
     >
       <div class="w-[min(32rem,90vw)] p-5">
