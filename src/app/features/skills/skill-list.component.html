@@ -1,0 +1,54 @@
+<!-- src/app/features/skills/skill-list.component.html -->
+<div class="min-h-screen bg-gray-50">
+  <app-header [count]="skills().length" (create)="openCreate()" />
+
+  <app-skill-filter />
+
+  <main class="px-6 py-6">
+    @if (!hasSkills()) {
+      <app-empty-state
+        title="Nenhuma skill no catálogo"
+        message="Comece adicionando a primeira skill do seu time."
+        actionLabel="+ Adicionar primeira skill"
+        (actionClicked)="openCreate()"
+      />
+    } @else if (!hasResults()) {
+      <app-empty-state
+        title="Nenhuma skill bate com os filtros"
+        message="Ajuste os critérios ou limpe os filtros."
+        actionLabel="Limpar filtros"
+        (actionClicked)="clearFilters()"
+      />
+    } @else {
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        @for (s of filtered(); track s.id) {
+          <app-skill-card
+            [skill]="s"
+            (edit)="openEdit($event)"
+            (remove)="handleDelete($event)"
+            (tagClick)="handleTagClick($event)"
+          />
+        }
+      </div>
+    }
+  </main>
+
+  <app-dialog [open]="dialogOpen()" (closed)="closeDialog()">
+    @if (errorMessage(); as msg) {
+      <div
+        role="alert"
+        class="mb-3 rounded-md bg-red-50 px-3 py-2 text-xs text-red-700"
+      >
+        {{ msg }}
+      </div>
+    }
+    <h2 class="mb-3 text-base font-semibold text-gray-900">
+      {{ editing() ? 'Editar skill' : 'Nova skill' }}
+    </h2>
+    <app-skill-form
+      [initial]="editing()"
+      (save)="handleSave($event)"
+      (cancelled)="closeDialog()"
+    />
+  </app-dialog>
+</div>
