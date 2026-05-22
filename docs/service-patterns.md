@@ -50,7 +50,7 @@ export class FooService {
 - Dependências via `inject()`. Não constructor injection.
 - Estado interno em `signal()`. Exposto para fora via `computed()` (read-only).
 - Mutação só pelo próprio service via `set`/`update`. Componentes não fazem `state.set(...)`.
-- **Persistência via chamada explícita `this.persist()`** após cada mutação. Não use `effect()` para persistir — effects rodam em microtask e quebram testes síncronos. Esse é o padrão real do `BookmarkService` no projeto.
+- **Persistência via chamada explícita `this.persist()`** após cada mutação. Não use `effect()` para persistir — effects rodam em microtask e quebram testes síncronos. Esse é o padrão real do `SkillService` no projeto.
 - Métodos públicos sempre tipados com retorno explícito.
 - Constantes (storage keys, etc) em `const STORAGE_KEY = '...'` no topo do arquivo, não inline.
 
@@ -64,7 +64,7 @@ export class FooService {
 
 ## Onde ver exemplo
 
-- `src/app/core/bookmark.service.ts` — service de domínio com signals + persistência explícita (`persist()` chamado após cada mutação)
+- `src/app/core/skill.service.ts` — service de domínio com signals + persistência explícita (`persist()` chamado após cada mutação)
 - `src/app/core/storage.service.ts` — wrapper sobre LocalStorage
 
 ## Como testar

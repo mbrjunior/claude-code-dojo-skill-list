@@ -79,9 +79,9 @@ feat: <verbo no imperativo + o quê>
 Exemplo:
 
 ```
-feat: add reading status to bookmarks
+feat: add reading status to skills
 
-- Bookmark.status: 'to-read' | 'reading' | 'done'
+- Skill.status: 'to-read' | 'reading' | 'done'
 - StatusToggleComponent in shared/
-- BookmarkService.setStatus(id, status) with validation
+- SkillService.setStatus(id, status) with validation
 ```

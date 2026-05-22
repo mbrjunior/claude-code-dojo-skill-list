@@ -3,6 +3,7 @@
 Catálogo local de skills do Claude Code — projeto base do workshop **Claude Code + Superpowers** (CI&T, 22/05/2026).
 
 Cada skill no catálogo espelha o frontmatter real de um arquivo `SKILL.md`:
+
 - `name` (kebab-case)
 - `description` (one-liner)
 - `content` (markdown body, opcional)

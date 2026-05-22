@@ -11,7 +11,7 @@ LocalStorage
     ↑↓
 StorageService          (core/) — wrapper fino sobre localStorage
     ↑↓
-BookmarkService         (core/) — signal<Bookmark[]> + add/update/remove + persist explícito
+SkillService         (core/) — signal<Skill[]> + add/update/remove + persist explícito
     ↑
 Components              (features/) — leem signals, emitem ações
 ```
@@ -25,14 +25,14 @@ Components              (features/) — leem signals, emitem ações
 - **Sem SSR.** Roda no browser direto.
 - **Sem i18n.** Texto pt-BR direto no template.
 
-## Fluxo de uma ação típica (adicionar bookmark)
+## Fluxo de uma ação típica (adicionar skill)
 
-1. Usuário clica "Adicionar" no `BookmarkListComponent`.
-2. `BookmarkListComponent` mostra `BookmarkFormComponent`.
-3. Usuário preenche, submete. `BookmarkFormComponent.save` emite `BookmarkInput`.
-4. `BookmarkListComponent.handleSave()` chama `BookmarkService.add()`.
-5. `BookmarkService` atualiza seu `signal<Bookmark[]>` e chama `this.persist()` que escreve em LocalStorage via `StorageService`.
-6. `computed()` `bookmarks` re-emite ordenado. View se re-renderiza.
+1. Usuário clica "Adicionar" no `SkillListComponent`.
+2. `SkillListComponent` mostra `SkillFormComponent`.
+3. Usuário preenche, submete. `SkillFormComponent.save` emite `SkillInput`.
+4. `SkillListComponent.handleSave()` chama `SkillService.add()`.
+5. `SkillService` atualiza seu `signal<Skill[]>` e chama `this.persist()` que escreve em LocalStorage via `StorageService`.
+6. `computed()` `skills` re-emite ordenado. View se re-renderiza.
 
 ## Onde NÃO colocar lógica
 

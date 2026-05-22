@@ -66,7 +66,7 @@ describe('FooComponent', () => {
 ## O que NÃO testar
 
 - Cor, padding, classes Tailwind (não-funcional).
-- Componente de apresentação trivial (`tag-badge` só renderiza). Sua cobertura vem indireto via `bookmark-card.spec`.
+- Componente de apresentação trivial (`tag-badge` só renderiza). Sua cobertura vem indireto via `skill-card.spec`.
 - Configuração do Angular (`app.config.ts`, `app.routes.ts`).
 
 ## Como rodar
