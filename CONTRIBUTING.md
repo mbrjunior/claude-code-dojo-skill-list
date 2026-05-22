@@ -24,9 +24,9 @@ Uma feature está pronta quando:
 
 ## Boa feature pronta vs. mal-entregue
 
-**Boa:** Plano em `docs/superpowers/plans/2026-05-22-reading-status.md`. Service `bookmark.service.ts` tem novo método `setStatus()` testado (transição válida + transição inválida). Componente `StatusToggleComponent` tem spec cobrindo render + click. `npm run check` passa.
+**Boa:** Plano em `docs/superpowers/plans/2026-05-22-reading-status.md`. Service `skill.service.ts` tem novo método `setStatus()` testado (transição válida + transição inválida). Componente `StatusToggleComponent` tem spec cobrindo render + click. `npm run check` passa.
 
-**Mal-entregue:** Plano improvisado no terminal sem versionar. Status implementado mas só "testado manualmente". Spec antiga `bookmark.service.spec.ts` quebrou e o autor não percebeu. PR aberto sem rodar `npm run check`.
+**Mal-entregue:** Plano improvisado no terminal sem versionar. Status implementado mas só "testado manualmente". Spec antiga `skill.service.spec.ts` quebrou e o autor não percebeu. PR aberto sem rodar `npm run check`.
 
 ## Como invocar o ciclo
 
@@ -45,7 +45,7 @@ Uma feature está pronta quando:
 
 Conventional commits (leve):
 
-- `feat: add reading status to bookmarks`
+- `feat: add reading status to skills`
 - `test: cover status transitions`
 - `fix: handle invalid url in form`
 - `docs: update IDEAS.md`
