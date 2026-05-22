@@ -1,6 +1,8 @@
-# CLAUDE.md — Reading List Workshop
+# CLAUDE.md
 
-Este arquivo orienta o Claude Code (e outros agentes) quando trabalham neste projeto.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+> Reading List Workshop — orientação para o Claude Code (e outros agentes) quando trabalham neste projeto.
 
 ## Stack
 
@@ -32,6 +34,8 @@ Este arquivo orienta o Claude Code (e outros agentes) quando trabalham neste pro
 - **Injeção funcional.** `inject(Service)`, não constructor DI.
 - **Inputs/outputs com signal API.** `input.required<T>()`, `output<T>()`. Não usar decorators `@Input/@Output`.
 - **Não nomeie outputs com nomes de eventos DOM nativos** (`cancel`, `click`, `select`). Use `cancelled`, `clicked`, `selected`. ESLint via `@angular-eslint/no-output-native` impede.
+- **Prefixo de selector `app`.** Componente = elemento kebab-case (`app-bookmark-card`). Diretiva = atributo camelCase (`appHighlight`). ESLint força.
+- **Testes rodam em `jsdom`** (não Node). APIs `window`/`document`/`localStorage` existem; APIs Node (`fs`, `process.stdin`, etc.) não.
 - **Formulários:** prefira native bindings `[value]="signal()" (input)="signal.set(...)"` em vez de `[(ngModel)]`. ngModel + signals atualiza assíncrono e complica testes síncronos.
 - **Path alias.** `@app/*` → `src/app/*`. Use em imports cross-folder.
 - **Sem libs de state externas** (NgRx/NGXS). Sem libs de UI (Material/PrimeNG) sem brainstorm.
@@ -78,6 +82,7 @@ Antes de gerar plano ou código, ler:
 - `docs/styling.md` — Tailwind no projeto
 - `docs/adding-a-feature.md` — passo a passo
 - `CONTRIBUTING.md` — contrato de entrega
+- `IDEAS.md` — sementes de features pendentes (use como ponto de partida em `brainstorming`)
 
 ## Workflow esperado para feature nova
 
